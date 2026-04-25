@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f9f9f9;
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:#fff;
+    position:sticky;
+    top:0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    z-index:100;
+}
+
+nav h1{
+    color:#00a86b;
+}
+
+nav ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00a86b;
+}
+
+/* HAMBURGER */
+.menu-btn{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* MOBILE MENU */
+.mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:#fff;
+    padding:15px;
+}
+
+.mobile-menu a{
+    padding:10px 0;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    animation:fadeIn 1s ease;
+}
+
+.hero h2{
+    font-size:2.5rem;
+}
+
+.hero span{
+    color:#00a86b;
+}
+
+.hero img{
+    width:160px;
+    border-radius:50%;
+    margin:25px 0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.hero img:hover{
+    transform:scale(1.1);
+}
+
+.hero button{
+    padding:12px 25px;
+    background:#00a86b;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:#007f56;
+}
+
+/* ABOUT */
+.about{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.about p{
+    max-width:500px;
+    margin:auto;
+}
+
+/* CONTACT */
+.contact{
+    padding:60px 20px;
+    background:#fff;
+}
+
+form{
+    max-width:400px;
+    margin:auto;
+    background:#f1f1f1;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#00a86b;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* SCROLL ANIMATION */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .mobile-menu.show{
+        display:flex;
+    }
+
+    .hero h2{
+        font-size:2rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>MyPortfolio</h1>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" id="menu-btn">☰</div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Hi, I'm <span id="typing"></span></h2>
+    <p>I build modern and responsive websites</p>
+
+    <img src="your-image.jpg">
+
+    <button>Hire Me</button>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+    <h2>About Me</h2>
+    <p>I am a passionate web developer creating modern UI designs.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+    <h2 style="text-align:center;">Contact Me</h2>
+
+    <form action="https://formsubmit.co/yourgmail@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+// MOBILE MENU
+const btn = document.getElementById("menu-btn");
+const menu = document.getElementById("mobile-menu");
+
+btn.onclick = () => {
+    menu.classList.toggle("show");
+};
+
+// TYPING EFFECT
+const texts = ["a Developer", "a Designer", "a Freelancer"];
+let i = 0, j = 0, current = "", deleting = false;
+
+function type(){
+    if(!deleting && j <= texts[i].length){
+        current = texts[i].substring(0,j++);
+    } else if(deleting && j >= 0){
+        current = texts[i].substring(0,j--);
+    }
+
+    document.getElementById("typing").textContent = current;
+
+    if(j === texts[i].length) deleting = true;
+    if(j === 0){ deleting = false; i = (i+1)%texts.length; }
+
+    setTimeout(type, deleting ? 50 : 100);
+}
+type();
+
+// SCROLL REVEAL
+function reveal(){
+    let reveals = document.querySelectorAll(".reveal");
+
+    reveals.forEach(el => {
+        let windowHeight = window.innerHeight;
+        let elementTop = el.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100){
+            el.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+</script>
+
+</body>
+</html>

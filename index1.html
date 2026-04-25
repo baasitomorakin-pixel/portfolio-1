@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-white">
+  
+
+<!-- NAVBAR -->
+<nav class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-300">
+  
+  <h1 class="text-xl font-bold text-green-600">MyPortfolio</h1>
+<div class="flex items-center gap-4">
+  <ul class="hidden md:flex gap-6">
+    <li><a href="#" class="hover:text-green-600">Home</a></li>
+    <li><a href="#about" class="hover:text-green-600">About</a></li>
+    <li><a href="#projects" class="hover:text-green-600">Projects</a></li>
+    <li><a href="#contact" class="hover:text-green-600">Contact</a></li>
+  </ul>
+  
+
+  <!-- Hamburger -->
+  <button id="menu-btn" class="md:hidden text-2xl px-4 px-6">☰</button>
+  <button id="dark-toggle" class="ml-4 text-xl"></button>
+  </div>
+</nav>
+</body>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="hidden bg-white p-4 md:hidden">
+  <a href="#" class="block py-2">Home</a>
+  <a href="#about" class="block py-2">About</a>
+  <a href="#projects" class="block py-2">Projects</a>
+  <a href="#contact" class="block py-2">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="bg-white dark:bg-gray-800  text-center py-16 bg-white">
+  <h2 class="text-3xl md:text-5xl font-bold mb-4">
+    HI, <br> MY NAME IS  <br> <span id="typing" class="text-green-600"></span>
+  </h2>
+
+  <p class="text-gray-600 mb-6 px-4">
+    I build modern and responsive websites with TAILWILD-CSS
+  </p>
+
+  <img src="image1.webp"
+       class="mx-auto w-40 md:w-56 rounded-full shadow-lg mb-6">
+
+  <button class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+    Hire Me
+  </button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-16 text-center">
+  <h2 class="text-3xl font-bold mb-4">About Me</h2>
+  <p class="text-gray-600 max-w-xl mx-auto px-4">
+    I am a frontend developer passionate about creating responsive and modern websites using HTML, CSS, JavaScript, and Tailwind CSS.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-16 bg-white">
+  <h2 class="text-3xl font-bold text-center mb-8">Projects</h2>
+
+  <div class="grid md:grid-cols-3 gap-6 px-6">
+
+    <!-- CARD -->
+    <div class="bg-gray-100 p-4 rounded-lg shadow hover:scale-105 transition">
+      <h3 class="font-bold mb-2">Portfolio Website</h3>
+      <p class="text-gray-600">A modern responsive portfolio built with Tailwind.</p>
+    </div>
+
+    <div class="bg-gray-100 p-4 rounded-lg shadow hover:scale-105 transition">
+      <h3 class="font-bold mb-2">Landing Page</h3>
+      <p class="text-gray-600">Clean landing page design with animations.</p>
+    </div>
+
+    <div class="bg-gray-100 p-4 rounded-lg shadow hover:scale-105 transition">
+      <h3 class="font-bold mb-2">Form Project</h3>
+      <p class="text-gray-600">Contact form integrated with email.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-16">
+  <h2 class="text-3xl font-bold text-center mb-8">Contact Me</h2>
+
+  <form action="https://formsubmit.co/baasitomorakin@gmail.com" method="POST"
+        class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+
+    <input type="hidden" name="_captcha" value="false">
+
+    <input type="text" name="name" placeholder="Your Name"
+      class="w-full mb-4 p-3 border rounded-lg" required>
+
+    <input type="email" name="email" placeholder="Your Email"
+      class="w-full mb-4 p-3 border rounded-lg" required>
+
+    <textarea name="message" placeholder="Your Message"
+      class="w-full mb-4 p-3 border rounded-lg" required></textarea>
+
+    <button class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+      Send Message
+    </button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 bg-gray-200">
+  <p>© 2026 My Portfolio</p>
+</footer>
+
+<!-- JS -->
+<script>
+/* MOBILE MENU */
+const btn = document.getElementById("menu-btn");
+const menu = document.getElementById("mobile-menu");
+
+btn.onclick = () => {
+  menu.classList.toggle("hidden");
+};
+
+/* TYPING EFFECT */
+const texts = ["Abdul baasit",  "a Developer", "a Designer", "a Freelancer",  "with a two years experince"];
+let i = 0, j = 0, current = "", deleting = false;
+
+function type(){
+  if(!deleting && j <= texts[i].length){
+    current = texts[i].substring(0,j++);
+  } else if(deleting && j >= 0){
+    current = texts[i].substring(0,j--);
+  }
+
+  document.getElementById("typing").textContent = current;
+
+  if(j === texts[i].length) deleting = true;
+  if(j === 0){ deleting = false; i = (i+1)%texts.length; }
+
+  setTimeout(type, deleting ? 50 : 100);
+}
+type();
+</script>
+<script>
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
+
+<script>
+const toggle = document.getElementById("dark-toggle");
+
+// Load saved mode
+if (localStorage.getItem("theme") === "dark") {
+  document.documentElement.classList.add("dark");
+}
+
+// Toggle mode
+toggle.addEventListener("click", () => {
+  document.documentElement.classList.toggle("dark");
+
+  if (document.documentElement.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+});
+</script>
+
+</body>
+</html>
